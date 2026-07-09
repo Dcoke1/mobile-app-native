@@ -1,6 +1,7 @@
 import * as Device from 'expo-device';
 import { Platform, StyleSheet } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { MapSettings, Map, MapView, FeatureLayer } from 'expo-arcgis';
 
 import { AnimatedIcon } from '@/components/animated-icon';
 import { HintRow } from '@/components/hint-row';
@@ -39,9 +40,19 @@ export default function HomeScreen() {
           </ThemedText>
         </ThemedView>
 
-        <ThemedText type="code" style={styles.code}>
-          get started
-        </ThemedText>
+        <MapSettings config={{ apiKey: process.env.EXPO_PUBLIC_ARCGIS_CLIENT_ID }}>
+              <Map
+                basemap="arcGISTopographic"
+                initialViewpoint={{ latitude: 34.027, longitude: -118.805, scale: 72_000 }}
+              >
+                <FeatureLayer url="https://services.arcgis.com/.../FeatureServer/0" />
+                <MapView
+                  style={{ flex: 1 }}
+                  onMapLoaded={() => console.log('loaded')}
+                  onMapLoadError={(e) => console.warn(e.nativeEvent.message)}
+                />
+              </Map>
+            </MapSettings>
 
         <ThemedView type="backgroundElement" style={styles.stepContainer}>
           <HintRow
